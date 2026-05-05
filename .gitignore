@@ -3,3 +3,15 @@
 /build
 ._*
 /var
+
+# env/react
+
+/env/config.yml
+
+/env/react/.env
+/env/react/node_modules/
+*.tsbuildinfo
+
+# env/react React Router
+/env/react/.react-router/
+/env/react/build/
