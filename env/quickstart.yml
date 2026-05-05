@@ -1,0 +1,123 @@
+---
+- name: copy reset css
+  copy:
+    src: "{{ template_repo }}/env/public_html/reset.j2"
+    dest: "{{ code_dir }}/{{ use_project }}/public_html/css/reset.css"
+- name: copy tpl files
+  copy:
+    src: "{{ template_repo }}/env/tpl"
+    dest: "{{ code_dir }}/{{ use_project }}/presentation"
+- name: set redbean plugin
+  ansible.builtin.set_fact:
+    json:
+      name: Redbean
+      version: "1.0"
+
+- name: assert redbean plugin
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/main_tooling.yml"
+  vars:
+    tooling_cmd: "php ./vendor/bin/empathy --assert_plugin '{{ json | to_json }}'"
+
+- name: set site info plugin
+  ansible.builtin.set_fact:
+    json:
+      name: Empathy\ELib\MVC\Plugin\SiteInfo
+      version: "1.0"
+
+- name: assert site info plugin
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/main_tooling.yml"
+  vars:
+    tooling_cmd: "php ./vendor/bin/empathy --assert_plugin '{{ json | to_json }}'"
+
+- name: set json view plugin config
+  ansible.builtin.set_fact:
+    json:
+      name: JSONView
+      version: "1.0"
+      config: '[{ "resume": {} }]'
+
+- name: assert json view plugin
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/main_tooling.yml"
+  vars:
+    tooling_cmd: "php ./vendor/bin/empathy --assert_plugin '{{ json | to_json }}'"
+
+- name: create module dir resume
+  file:
+    path: "{{ code_dir }}/{{ use_project }}/application/resume"
+    state: directory
+- name: populate templateA.php
+  template:
+    src: "{{ template_repo }}/env/application/templateA.j2"
+    dest: "{{ code_dir }}/{{ use_project }}/application/resume/templateA.php"
+- name: populate templateB.php
+  template:
+    src: "{{ template_repo }}/env/application/templateB.j2"
+    dest: "{{ code_dir }}/{{ use_project }}/application/resume/templateB.php"
+- name: populate templateC.php
+  template:
+    src: "{{ template_repo }}/env/application/templateC.j2"
+    dest: "{{ code_dir }}/{{ use_project }}/application/resume/templateC.php"
+- name: populate city2.png
+  copy:
+    src: "{{ template_repo }}/env/public_html/city2.png"
+    dest: "{{ code_dir }}/{{ use_project }}/public_html/img/"
+- name: populate resume.css
+  copy:
+    src: "{{ template_repo }}/env/public_html/resume.css"
+    dest: "{{ code_dir }}/{{ use_project }}/public_html/css/"
+- name: copy upload profile image
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ code_dir }}/{{ use_project }}/public_html/uploads/"
+    mode: 0600
+  with_fileglob:
+    - "{{ template_repo }}/env/public_html/uploads/*"
+
+- name: site info module
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/main_tooling.yml"
+  vars:
+    tooling_cmd: "php ./vendor/bin/empathy --inst_mod admin"
+
+- name: populate services.php
+  template:
+    src: "{{ template_repo }}/env/services.j2"
+    dest: "{{ code_dir }}/{{ use_project }}/services.php"
+- name: set default module
+  ansible.builtin.lineinfile:
+    path: "{{ code_dir }}/{{ use_project }}/config.yml"
+    regexp: 'default_module:'
+    line: "  default_module: resume"
+- name: set dynamic module
+  ansible.builtin.lineinfile:
+    path: "{{ code_dir }}/{{ use_project }}/config.yml"
+    regexp: 'dynamic_module:'
+    line: "  dynamic_module: resume"
+- name: set dynamic module default uri
+  ansible.builtin.lineinfile:
+    path: "{{ code_dir }}/{{ use_project }}/config.yml"
+    regexp: 'dynamic_module_default_uri:'
+    line: "  dynamic_module_default_uri: site/splash"
+
+- name: clear cache
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/main_tooling.yml"
+  vars:
+    tooling_cmd: "php ./vendor/bin/empathy --clear_cache"
+
+- name: copy dump file
+  copy:
+    src: "{{ template_repo }}/env/dump.sql"
+    dest: "{{ code_dir }}/{{ use_project }}"
+
+- name: populate db
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/main_tooling.yml"
+  vars:
+    tooling_cmd: "php ./vendor/bin/empathy --mysql populate"
+
+- name: restart remix
+  community.docker.docker_compose_v2:
+    project_src: "{{ compose_dir }}"
+    services:
+      - remix
+    recreate: always
+    files: "{{ compose_files }}"
+...
