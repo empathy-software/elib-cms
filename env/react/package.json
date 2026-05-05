@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node ./node_modules/@react-router/dev/dist/cli/index.js build",
+    "build": "cross-env NODE_ENV=production node ./node_modules/@react-router/dev/dist/cli/index.js build",
     "dev": "cross-env NODE_ENV=development node server.js",
     "start": "node server.js",
     "typecheck": "node ./node_modules/@react-router/dev/dist/cli/index.js typegen && tsc -b"
@@ -32,7 +32,7 @@
     "@types/node": "^22",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "cross-env": "^10.0.0",
+    "cross-env": "^10.1.0",
     "got": "^15.0.3",
     "html-react-parser": "^6.0.1",
     "luxon": "^3.7.2",
