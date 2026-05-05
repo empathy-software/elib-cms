@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "react-router build",
+    "build": "node ./node_modules/@react-router/dev/dist/cli/index.js build",
     "dev": "cross-env NODE_ENV=development node server.js",
     "start": "node server.js",
-    "typecheck": "react-router typegen && tsc -b"
+    "typecheck": "node ./node_modules/@react-router/dev/dist/cli/index.js typegen && tsc -b"
   },
   "dependencies": {
     "@react-router/express": "7.14.0",
