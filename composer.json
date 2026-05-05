@@ -59,10 +59,5 @@
     "allow-plugins": {
       "pestphp/pest-plugin": true
     }
-  },
-  "extra": {
-    "branch-alias": {
-      "dev-feature/quickstart-files": "4.x-dev"
-    }
   }
 }
