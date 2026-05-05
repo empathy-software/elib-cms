@@ -37,7 +37,7 @@ export function GradientOverlay({ children }: { children: ReactNode }) {
 export function Resume({ data, config}: Props) {
 
     const isLoggedIn = true;
-    
+
     return (
         <>
             {!isLoggedIn && (
