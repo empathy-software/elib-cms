@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "cross-env NODE_ENV=production node ./node_modules/@react-router/dev/dist/cli/index.js build",
-    "dev": "cross-env NODE_ENV=development node server.js",
+    "build": "node ./node_modules/cross-env/dist/bin/cross-env NODE_ENV=production node ./node_modules/@react-router/dev/dist/cli/index.js build",
+    "dev": "node ./node_modules/cross-env/dist/bin/cross-env NODE_ENV=development node server.js",
     "start": "node server.js",
     "typecheck": "node ./node_modules/@react-router/dev/dist/cli/index.js typegen && tsc -b"
   },
