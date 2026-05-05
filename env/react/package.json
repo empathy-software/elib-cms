@@ -1,0 +1,53 @@
+{
+  "name": "env-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ./node_modules/cross-env/dist/bin/cross-env NODE_ENV=production node ./node_modules/@react-router/dev/dist/cli/index.js build",
+    "dev": "node ./node_modules/cross-env/dist/bin/cross-env NODE_ENV=development node server.js",
+    "start": "node server.js",
+    "typecheck": "node ./node_modules/@react-router/dev/dist/cli/index.js typegen && tsc -b",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "@react-router/express": "7.14.0",
+    "@react-router/node": "7.14.0",
+    "compression": "^1.8.1",
+    "cross-env": "^10.1.0",
+    "express": "^5.2.1",
+    "isbot": "^5.1.36",
+    "morgan": "^1.10.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router": "7.14.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@headlessui/react": "^2.2.10",
+    "@heroicons/react": "^2.2.0",
+    "@react-router/dev": "7.14.0",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/express-serve-static-core": "^5.1.1",
+    "@types/luxon": "^3.7.1",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^22",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "got": "^15.0.3",
+    "html-react-parser": "^5.2.17",
+    "luxon": "^3.7.2",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.3",
+    "yaml": "^2.8.4"
+  }
+}

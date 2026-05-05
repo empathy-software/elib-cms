@@ -1,0 +1,49 @@
+<?php
+
+namespace Empathy\MVC\Controller;
+
+use Empathy\ELib\DSection\BaseTemplate;
+use Empathy\ELib\DSection\SectionsTree;
+
+
+class templateC extends BaseTemplate
+{
+    private $cache;
+
+    public function __construct($boot)
+    {
+        parent::__construct($boot);
+        $this->cache = $this->stash->get('cache');
+    }
+
+    public function getData()
+    {
+        $s = $this->section;
+        $d = $this->data_item;
+
+        $sections = $s->buildTree($s->id, new SectionsTree(
+            $s, null, null, null, true
+        ));
+
+        // NB: not considering nested sections data!
+        foreach ($sections as &$item) {
+            $meta = $item['meta'] ? json_decode($item['meta']) : new \stdClass();
+            if (isset($meta->blurb)) {
+                $item['blurb'] = $meta->blurb;
+            } else {
+                $item['blurb'] = '';
+            }
+            unset($item['meta']);
+        }
+        return [
+            'sections' => $sections
+        ];
+    }
+
+    public function default_event()
+    {
+        $s = $this->section;
+        $content = $this->cache->cachedCallback('section_'.$s->id, array($this, 'getData'));
+        $this->assign('content', $content);
+    }
+}
