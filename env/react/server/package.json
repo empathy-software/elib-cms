@@ -1,0 +1,30 @@
+{
+  "name": "react-router-empathy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "NODE_ENV=production APP_VERSION=1.0.0 node ./server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@headlessui/react": "^2.2.10",
+    "@heroicons/react": "^2.2.0",
+    "@react-router/express": "7.14.0",
+    "@react-router/node": "7.14.0",
+    "compression": "^1.8.1",
+    "express": "^5.2.1",
+    "got": "^15.0.3",
+    "html-react-parser": "^6.0.1",
+    "isbot": "^5.1.36",
+    "luxon": "^3.7.2",
+    "@types/luxon": "^3.7.1",
+    "morgan": "^1.10.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "yaml": "^2.8.0"
+  }
+}
