@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 type Props = {
   url: string;
-}
+};
 
 declare global {
   interface Window {
@@ -40,7 +40,7 @@ export default function AiEmBannerEmbed({ url }: Props) {
       script.remove();
       mount.innerHTML = '';
     };
-  }, []);
+  }, [url]);
 
   return <div ref={ref} style={{ minHeight: '90px' }} />;
 }

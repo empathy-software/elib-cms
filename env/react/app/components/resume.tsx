@@ -1,12 +1,11 @@
-import { type ReactNode, useMemo } from 'react';
-import type { Content, ConfigObject, User } from '~/types/cms';
+import { type ReactNode } from 'react';
+import type { Content, ConfigObject } from '~/types/cms';
 import { DateTime } from 'luxon';
 import { RichHtml } from '~/misc/html';
 
 type Props = {
     data: Content;
     config: ConfigObject;
-    user: User;
 };
 
 export function GradientOverlay({ children }: { children: ReactNode }) {
@@ -34,7 +33,7 @@ export function GradientOverlay({ children }: { children: ReactNode }) {
 }
 
 
-export function Resume({ data, config}: Props) {
+export function Resume({ data, config }: Props) {
 
     const isLoggedIn = true;
 
@@ -84,7 +83,7 @@ export function Resume({ data, config}: Props) {
                 <h2 className="text-3xl">Certifications</h2>
                 <ul>
                     {data?.certs?.map((item, index) => {
-                        let stamp = DateTime.fromISO(item.stamp).toFormat('MM/yyyy');
+                        const stamp = DateTime.fromISO(item.stamp).toFormat('MM/yyyy');
                         return (
                             <li key={index} className="flex mt-6">
                                 <div className="flex-1">

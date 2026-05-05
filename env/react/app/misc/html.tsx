@@ -1,7 +1,7 @@
 import parse, {
     domToReact,
     Element
-} from "html-react-parser";
+} from 'html-react-parser';
 import type { HTMLReactParserOptions, DOMNode } from 'html-react-parser';
 import { Link } from 'react-router';
 
@@ -11,7 +11,7 @@ export function stripHtml(html: string) {
 
 
 function isElement(node: DOMNode): node is Element {
-    return (node as Element).type === "tag";
+    return (node as Element).type === 'tag';
 }
 
 function getChildElements(node: Element, tagName: string): Element[] {
@@ -30,7 +30,7 @@ const options: HTMLReactParserOptions = {
         const className = attribs['class'];
 
         // 1) Transform relative <a> → <Link>
-        if (name === "a" && attribs?.href?.startsWith("/")) {
+        if (name === 'a' && attribs?.href?.startsWith('/')) {
             // children is typed as ChildNode[], but domToReact wants DOMNode | DOMNode[]
 
             return (
@@ -41,7 +41,7 @@ const options: HTMLReactParserOptions = {
         }
 
         // 2) Transform table → grid/cards
-        if (name === "table") {
+        if (name === 'table') {
             // find <thead> and <tbody>
             const thead = children.find((c) => isElement(c) && c.name === 'thead') as
                 | Element
@@ -103,8 +103,8 @@ const options: HTMLReactParserOptions = {
 export function RichHtml({ html }: { html: string }) {
 
     const cleanHtml = html
-        .replace(/\r/g, "")
-        .replace(/<br[^>]*>/g, "<br />");
+        .replace(/\r/g, '')
+        .replace(/<br[^>]*>/g, '<br />');
 
     return <div>{parse(cleanHtml, options)}</div>;
 }

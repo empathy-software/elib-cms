@@ -2,7 +2,7 @@ import { Dialog, DialogPanel } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { NavLink } from 'react-router';
 import type { MenuItem } from '../types/cms';
-import { slugify, getHrefFromLabel} from '~/shared/sections';
+import { getHrefFromLabel} from '~/shared/sections';
 
 type MobileNavDrawerProps = {
   items: MenuItem[];

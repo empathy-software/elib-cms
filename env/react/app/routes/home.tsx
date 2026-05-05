@@ -1,10 +1,10 @@
 import type { Route } from './+types/home';
-import type { Content, MenuData } from '~/types/cms';
+import type {MenuData, Section} from '~/types/cms';
 import logo from '../assets/ai-em.svg';
 import MainNav from '~/components/main-nav';
 import MobileNavToggle from '~/components/mobile-nav-toggle';
 import { useHomeData } from '~/hooks/useHomeData';
-import { Link, useLocation, useRouteLoaderData } from 'react-router';
+import { Link, useRouteLoaderData } from 'react-router';
 import { DateTime } from 'luxon';
 import AiEmBannerEmbed from '~/components/aiem-banner-embed';
 import { Resume}  from '~/components/resume';
@@ -18,10 +18,13 @@ const truncate = (input: string) =>
         : input;
 
 
-export function meta({}: Route.MetaArgs) {
-  const location = useLocation();
-  const homeData = useHomeData();
-  const { content }: { content: Content } = homeData.sectionData;
+export function meta({ matches, location }: Route.MetaArgs) {
+  const siteShellMatch = matches.find(
+      (match) => match?.id === 'routes/site-shell'
+  );
+  const homeData = siteShellMatch?.data as
+      { homeData: { sectionData: Section, menuData: MenuData, env: any }} | undefined;
+  const content = homeData?.homeData?.sectionData?.content;
 
   const description = `
     Ai-em is senior web development consultancy, since 2008.
@@ -36,7 +39,7 @@ export function meta({}: Route.MetaArgs) {
       ''
   )] : [];
 
-  const stamp = DateTime.fromSQL(content?.stamp).toISO();
+  const stamp = content?.stamp ? DateTime.fromSQL(content?.stamp).toISO(): '';
 
   const url = 'https://www.ai-em.net';
 
@@ -132,10 +135,10 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function Home({ loaderData }: Route.ComponentProps) {
+export default function Home() {
   const homeData = useHomeData();
-  const { content }: { content: Content } = homeData.sectionData;
-  const { menuData }: { menuData: MenuData } = homeData;
+  const content = homeData?.sectionData?.content;
+  const menuData = homeData?.menuData;
 
   const data = useRouteLoaderData('root');
   const bannerUrl = 'https://cms.ai-em.net/banner/index.php';
@@ -153,10 +156,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </Link>
 
             <div className="hidden lg:block">
-              <MainNav items={menuData.content.sections} />
+              <MainNav items={menuData?.content.sections ?? []} />
             </div>
 
-            <MobileNavToggle items={menuData.content.sections} />
+            <MobileNavToggle items={menuData?.content.sections ?? []} />
           </div>
         </header>
 
@@ -167,7 +170,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 className="cms-page"
                 dangerouslySetInnerHTML={{ __html: content?.body?.body ?? '' }}
             />
-            {content.template === 'B' && <Resume config={data.configData} data={content}/>}
+            {content?.template === 'B' && <Resume config={data.configData} data={content}/>}
           </div>
         </main>
 

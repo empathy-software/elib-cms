@@ -7,7 +7,7 @@ export async function getConfigData(): Promise<ConfigObject> {
 
 
 // app/shared/home-data.ts
-export async function getHomeData(route: string, request: Request, pathname: string): Promise<
+export async function getHomeData(route: string): Promise<
     { sectionData: Section, menuData: MenuData, env: any}
 > {
     const version = process.env.APP_VERSION ?? '';

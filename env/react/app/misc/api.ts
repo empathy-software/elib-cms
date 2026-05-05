@@ -38,8 +38,8 @@ export function throwUpstreamResponse(
 export async function fetchSection(route: string): Promise<Section> {
     const config = await configData;
 
-    let proxyHost = process.env.API_BASE || '';
-    let apiKey = process.env.MIKEJW_INTERNAL_API_KEY || '';
+    const proxyHost = process.env.API_BASE || '';
+    const apiKey = process.env.MIKEJW_INTERNAL_API_KEY || '';
 
     let url = `${proxyHost}/site${route}`;
     if (!proxyHost) {
@@ -65,8 +65,8 @@ export async function fetchSection(route: string): Promise<Section> {
 export async function fetchMenu(): Promise<MenuData> {
     const config = await configData;
 
-    let proxyHost = process.env.API_BASE || '';
-    let apiKey = process.env.MIKEJW_INTERNAL_API_KEY || '';
+    const proxyHost = process.env.API_BASE || '';
+    const apiKey = process.env.MIKEJW_INTERNAL_API_KEY || '';
 
     let url = `${proxyHost}/site`;
     if (!proxyHost) {
