@@ -17,7 +17,8 @@
     "morgan": "^1.10.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router": "7.14.0"
+    "react-router": "7.14.0",
+    "cross-env": "^10.1.0"
   },
   "devDependencies": {
     "@headlessui/react": "^2.2.10",
@@ -32,7 +33,6 @@
     "@types/node": "^22",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "cross-env": "^10.1.0",
     "got": "^15.0.3",
     "html-react-parser": "^6.0.1",
     "luxon": "^3.7.2",
