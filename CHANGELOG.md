@@ -2,6 +2,14 @@
 # Changelog
 
 
+## [4.3.0] - 2026-05-05
+
+### Changed
+
+- Add local base-docker quickstart template files including default
+  React frontend
+
+
 ## [4.2.1] - 2026-04-10
 
 ### Fixed
