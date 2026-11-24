@@ -28,6 +28,55 @@ class Controller extends AdminController
     }
 
     /**
+     * Soft dependency on elib-store VendorContext (optional).
+     *
+     * @return class-string|null
+     */
+    protected function vendorContextClass(): ?string
+    {
+        try {
+            $container = \Empathy\MVC\DI::getContainer();
+            if ($container->has('VendorContextClass')) {
+                $class = $container->get('VendorContextClass');
+                if (is_string($class) && class_exists($class)) {
+                    return $class;
+                }
+            }
+        } catch (\Throwable) {
+            //
+        }
+        $default = 'Empathy\\ELib\\Vendor\\VendorContext';
+
+        return class_exists($default) ? $default : null;
+    }
+
+    protected function bootstrapVendorCmsRoot(): void
+    {
+        $vc = $this->vendorContextClass();
+        if ($vc === null || !$vc::shouldScopeByVendor()) {
+            return;
+        }
+        $rootId = $vc::cmsRootSectionId();
+        if ($rootId < 1) {
+            return;
+        }
+        $id = isset($_GET['id']) && $_GET['id'] !== '' ? (int) $_GET['id'] : 0;
+        if ($id === 0) {
+            $_GET['id'] = $rootId;
+        }
+    }
+
+    protected function assertCmsSectionFromRequest(): void
+    {
+        $vc = $this->vendorContextClass();
+        if ($vc === null) {
+            return;
+        }
+        $sectionId = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
+        $vc::assertCmsSectionAllowed($sectionId);
+    }
+
+    /**
      */
     private function clearCache(): void
     {
@@ -128,6 +177,7 @@ class Controller extends AdminController
      */
     public function add_data_heading(): void
     {
+        $this->assertCmsSectionFromRequest();
         if (isset($_POST['save'])) {
             $d = Model::load(DataItem::class);
             $d->label = 'Heading';
@@ -158,6 +208,7 @@ class Controller extends AdminController
      */
     public function add_data_body(): void
     {
+        $this->assertCmsSectionFromRequest();
         if (isset($_POST['save'])) {
             $d = Model::load(DataItem::class);
             $d->label = 'Body';
@@ -188,6 +239,7 @@ class Controller extends AdminController
      */
     public function add_data_image(): void
     {
+        $this->assertCmsSectionFromRequest();
         $id = (int) ($_GET['id'] ?? 0);
         if (isset($_POST['save'])) {
 
@@ -315,6 +367,8 @@ class Controller extends AdminController
             $_GET['id'] = 0;
         }
 
+        $this->bootstrapVendorCmsRoot();
+        $this->assertCmsSectionFromRequest();
         $this->buildNav();
         $this->presenter->assign('section_id', $_GET['id']);
 
@@ -338,13 +392,19 @@ class Controller extends AdminController
         $s = Model::load(SectionItem::class);
         $d = Model::load(DataItem::class);
 
-        $collapsed = isset($_GET['collapsed']) && $_GET['collapsed'] === 1 ? 1 : 0;
+        $collapsed = isset($_GET['collapsed']) && (int) $_GET['collapsed'] === 1 ? 1 : 0;
 
         $id = (int) $_GET['id'];
         if (! $s->load($id) && $id !== 0) {
             throw new RequestException('Section item not found.');
         }
-        $st = new SectionsTree($s, $d, true, (bool) $collapsed);
+
+        $vc = $this->vendorContextClass();
+        if ($vc !== null && $vc::shouldScopeByVendor()) {
+            $st = new VendorSectionsTree($s, $d, true, (bool) $collapsed);
+        } else {
+            $st = new SectionsTree($s, $d, true, (bool) $collapsed);
+        }
         $this->presenter->assign('sections', $st->getMarkup());
         $this->presenter->assign('section', $s);
     }
@@ -353,6 +413,16 @@ class Controller extends AdminController
      */
     public function add_section(): void
     {
+        $this->bootstrapVendorCmsRoot();
+        $vc = $this->vendorContextClass();
+        $parentId = (int) ($_GET['id'] ?? 0);
+        if ($parentId === 0 && $vc !== null && $vc::shouldScopeByVendor()) {
+            $parentId = $vc::cmsRootSectionId();
+            $_GET['id'] = $parentId;
+        }
+        if ($vc !== null) {
+            $vc::assertCmsSectionAllowed($parentId);
+        }
         if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             $s = Model::load(SectionItem::class);
             $s->section_id = (int) $_GET['id'];
@@ -372,6 +442,16 @@ class Controller extends AdminController
     public function delete(): void
     {
         $this->assertID();
+        $id = (int) $_GET['id'];
+        $vc = $this->vendorContextClass();
+        if ($vc !== null) {
+            $vc::assertCmsSectionAllowed($id);
+            if ($vc::isVendorCmsRoot($id)) {
+                $this->redirect('admin/dsection/'.$id);
+
+                return;
+            }
+        }
         $s = Model::load(SectionItem::class);
         $d = Model::load(DataItem::class);
         $s->load($_GET['id']);
@@ -384,6 +464,16 @@ class Controller extends AdminController
      */
     public function rename(): void
     {
+        $id = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
+        $vc = $this->vendorContextClass();
+        if ($vc !== null) {
+            $vc::assertCmsSectionAllowed($id);
+            if ($vc::isVendorCmsRoot($id)) {
+                $this->redirect('admin/dsection/'.$id);
+
+                return;
+            }
+        }
         $this->buildNav();
         if (isset($_POST['save'])) {
             $s = Model::load(SectionItem::class);

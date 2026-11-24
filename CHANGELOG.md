@@ -2,6 +2,19 @@
 # Changelog
 
 
+## [4.4.0] - 2026-11-24
+
+### Added
+
+- Soft multi-vendor CMS scoping when `VendorContext` is available (elib-store): bootstrap vendor root, assert section access, block rename/delete of vendor CMS roots
+- `VendorSectionsTree` — admin tree limited to the current vendor root and descendants
+
+### Changed
+
+- Require `mikejw/elib-base` `^4.2.9` (vendor operators need CurrentUser multi-vendor admin hooks)
+- `buildNav` uses `VendorSectionsTree` for vendor operators; otherwise unchanged `SectionsTree`
+
+
 ## [4.3.0] - 2026-05-05
 
 ### Changed

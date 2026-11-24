@@ -20,7 +20,7 @@
     }
   ],
   "require": {
-    "mikejw/elib-base": "^4",
+    "mikejw/elib-base": "^4.2.9",
     "michelf/php-markdown": "1.9.1"
   },
   "require-dev": {
