@@ -2,6 +2,13 @@
 # Changelog
 
 
+## [4.4.1] - 2026-11-24
+
+### Changed
+
+- Republish release for Packagist (v4.4.0 tag was moved; consumers should use 4.4.1)
+
+
 ## [4.4.0] - 2026-11-24
 
 ### Added
