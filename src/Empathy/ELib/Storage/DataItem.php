@@ -410,7 +410,10 @@ class DataItem extends Entity implements \Iterator, \JsonSerializable
      */
     public function validates(): void
     {
-        if ($this->label === '' || ! ctype_alnum(str_replace(' ', '', $this->label))) {
+        // Upload-derived labels are often filenames (e.g. veil2026.jpg, my_pic-1.png).
+        $label = (string) ($this->label ?? '');
+        $stripped = str_replace([' ', '.', '_', '-'], '', $label);
+        if ($label === '' || $stripped === '' || ! ctype_alnum($stripped)) {
             $this->addValError('Invalid label');
         }
     }

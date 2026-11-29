@@ -2,6 +2,17 @@
 # Changelog
 
 
+## [4.4.2] - 2026-11-29
+
+### Fixed
+
+- Data item label validation allows filename-derived labels (`.` `_` `-`), e.g. `veil2026.jpg`
+
+### Changed
+
+- Require `mikejw/elib-base` `^4.2.13` (slugified upload basenames)
+
+
 ## [4.4.1] - 2026-11-24
 
 ### Changed
