@@ -2,6 +2,21 @@
 # Changelog
 
 
+## [4.4.4] - 2026-12-09
+
+### Fixed
+
+- Vendor CMS: `buildNavData()` uses `VendorSectionsTree` (data-item views no longer show all vendor roots)
+- Vendor CMS: assert data-item access against the owning section before rendering or deleting
+
+
+## [4.4.3] - 2026-11-30
+
+### Fixed
+
+- Quickstart `services.j2` Memcached host
+
+
 ## [4.4.2] - 2026-11-29
 
 ### Fixed

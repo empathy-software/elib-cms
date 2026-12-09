@@ -77,6 +77,25 @@ class Controller extends AdminController
     }
 
     /**
+     * Ensure the data item belongs under the current vendor CMS root.
+     */
+    protected function assertCmsDataItemAllowed(DataItem $d): void
+    {
+        $vc = $this->vendorContextClass();
+        if ($vc === null || !$vc::shouldScopeByVendor()) {
+            return;
+        }
+        $id = (int) ($d->id ?? 0);
+        if ($id < 1) {
+            throw new RequestException('Denied', RequestException::NOT_AUTHORIZED);
+        }
+        $sectionId = is_numeric($d->section_id ?? null)
+            ? (int) $d->section_id
+            : $d->findLastSection($id);
+        $vc::assertCmsSectionAllowed($sectionId);
+    }
+
+    /**
      */
     private function clearCache(): void
     {
@@ -585,9 +604,16 @@ class Controller extends AdminController
         if (! $d->load($_GET['id'])) {
             throw new RequestException('Data item not found.');
         }
-        $collapsed = isset($_GET['collapsed']) && $_GET['collapsed'] === 1 ? 1 : 0;
+        $this->assertCmsDataItemAllowed($d);
 
-        $st = new SectionsTree($s, $d, false, (bool) $collapsed);
+        $collapsed = isset($_GET['collapsed']) && (int) $_GET['collapsed'] === 1 ? 1 : 0;
+
+        $vc = $this->vendorContextClass();
+        if ($vc !== null && $vc::shouldScopeByVendor()) {
+            $st = new VendorSectionsTree($s, $d, false, (bool) $collapsed);
+        } else {
+            $st = new SectionsTree($s, $d, false, (bool) $collapsed);
+        }
         $this->presenter->assign('sections', $st->getMarkup());
         $this->presenter->assign('data_item', $d);
         $this->presenter->assign('is_container', $d->isContainer());
@@ -636,7 +662,10 @@ class Controller extends AdminController
         $this->setTemplate('elib:admin/section.tpl');
         $s = Model::load(SectionItem::class);
         $d = Model::load(DataItem::class);
-        $d->load($_GET['id']);
+        if (! $d->load($_GET['id'])) {
+            throw new RequestException('Data item not found.');
+        }
+        $this->assertCmsDataItemAllowed($d);
         $this->update_timestamps($d->id);
         new SectionsDelete($s, $d, false);
         $this->clearCache();
