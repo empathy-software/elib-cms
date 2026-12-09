@@ -14,7 +14,7 @@
 
 ### Fixed
 
-- Quickstart `services.j2` Memcached host
+- Quickstart `env/services.j2`: resolve Memcached via `CACHE_HOST` (or compose hostname `app` / `app-{stack}`) instead of rewriting `DB_SERVER`
 
 
 ## [4.4.2] - 2026-11-29
